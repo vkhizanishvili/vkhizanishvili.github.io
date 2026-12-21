@@ -4,7 +4,7 @@ image: /uploads/demo/tramvay.webp
 photos: []
 price: null
 status: available
-series: city
+series: ''
 technique: бумага, смешанная техника
 size: 21 × 29,7 см (А4)
 year: 2023

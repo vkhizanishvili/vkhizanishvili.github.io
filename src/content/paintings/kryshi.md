@@ -3,7 +3,7 @@ title: Крыши
 image: /uploads/demo/kryshi.webp
 price: 24000
 status: sold
-series: city
+series: ''
 technique: картон, гуашь
 size: 30 × 40 см
 year: 2024

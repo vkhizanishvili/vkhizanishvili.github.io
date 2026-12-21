@@ -3,7 +3,7 @@ title: Пауза
 image: /uploads/demo/pauza.webp
 price: 40000
 status: private
-series: silence
+series: ''
 technique: бумага, пастель
 size: 30 × 30 см
 year: 2024

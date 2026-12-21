@@ -3,7 +3,7 @@ title: Белый шум
 image: /uploads/demo/beliy-shum.webp
 price: 120000
 status: available
-series: silence
+series: ''
 technique: холст, масло
 size: 100 × 100 см
 year: 2025

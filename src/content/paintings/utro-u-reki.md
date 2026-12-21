@@ -6,7 +6,7 @@ photos:
   - /uploads/demo/utro-u-reki-interer.webp
 price: 45000
 status: available
-series: water
+series: ''
 technique: холст, масло
 size: 60 × 80 см
 year: 2025

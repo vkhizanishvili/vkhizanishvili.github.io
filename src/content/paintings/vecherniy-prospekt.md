@@ -6,7 +6,7 @@ photos:
   - /uploads/demo/vecherniy-prospekt-interer.webp
 price: 68000
 status: available
-series: city
+series: ''
 technique: холст, масло
 size: 70 × 90 см
 year: 2025

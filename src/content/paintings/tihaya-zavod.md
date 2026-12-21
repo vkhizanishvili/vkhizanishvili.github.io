@@ -3,7 +3,7 @@ title: Тихая заводь
 image: /uploads/demo/tihaya-zavod.webp
 price: 18000
 status: available
-series: water
+series: ''
 technique: бумага, акварель
 size: 29,7 × 42 см (А3)
 year: 2024

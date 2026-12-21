@@ -3,7 +3,7 @@ title: Отражения
 image: /uploads/demo/otrazheniya.webp
 price: 32000
 status: reserved
-series: water
+series: ''
 technique: холст, акрил
 size: 50 × 50 см
 year: 2025
