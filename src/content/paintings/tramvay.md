@@ -4,7 +4,7 @@ image: /uploads/prostranstvo-1.webp
 photos: []
 price: null
 status: available
-series: ''
+series: c18c08df
 technique: холст, смешанная техника
 size: 100 х 65
 year: 2026
