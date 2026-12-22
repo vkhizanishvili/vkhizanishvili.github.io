@@ -33,6 +33,7 @@ jobs:
       - name: Установка зависимостей
         run: npm ci
 
+      # Заодно собирает файлы админки (pretest → build:admin), без них /admin/ не откроется
       - name: Тесты
         run: npm test
 

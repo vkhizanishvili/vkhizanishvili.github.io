@@ -111,6 +111,8 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "src/admin": "admin" });
+  // Сама Sveltia CMS — тоже с нашего сайта (готовит `npm run build:admin`)
+  eleventyConfig.addPassthroughCopy({ ".cache/admin-cms": "admin/cms" });
   // Все шрифты из списка «Оформления» лежат на сайте; скачиваются только выбранные
   eleventyConfig.addPassthroughCopy(Object.fromEntries(FONT_SOURCES.map(({ from, to }) => [from, to])));
 

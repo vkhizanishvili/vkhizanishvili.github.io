@@ -17,7 +17,8 @@ const fieldNames = (fields) => fields.map((f) => f.name);
 
 test("admin page loads Sveltia CMS and is hidden from search engines", () => {
   const html = readFileSync("src/admin/index.html", "utf8");
-  assert.match(html, /<script src="https:\/\/unpkg\.com\/@sveltia\/cms\/dist\/sveltia-cms\.js"><\/script>/);
+  assert.match(html, /<script type="module" src="\.\/cms\/sveltia-cms\.js"><\/script>/);
+  assert.doesNotMatch(html, /(src|href)="(https?:)?\/\//, "the admin must not depend on other servers");
   assert.match(html, /<meta name="robots" content="noindex">/);
 });
 

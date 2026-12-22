@@ -37,7 +37,7 @@
                                    GitHub Pages: https://<логин>.github.io/<репозиторий>/
 ```
 
-Стек: Eleventy 3 (шаблоны Nunjucks), `@11ty/eleventy-img`, чистые CSS и JS без фреймворков, Sveltia CMS (с CDN unpkg), тесты на встроенном `node:test`.
+Стек: Eleventy 3 (шаблоны Nunjucks), `@11ty/eleventy-img`, чистые CSS и JS без фреймворков, Sveltia CMS (файлы лежат на самом сайте, собираются из npm-пакета), тесты на встроенном `node:test`.
 
 ### Структура репозитория
 
