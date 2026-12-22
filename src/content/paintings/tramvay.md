@@ -1,4 +1,5 @@
 ---
+order: 2
 title: Пространство 1
 image: /uploads/prostranstvo-1.webp
 photos: []
@@ -9,7 +10,6 @@ technique: холст, смешанная техника
 size: 100 х 65
 year: 2026
 description: ''
-order: 1
 date: 2023-11-08T10:00:00.000Z
 draft: false
 ---
