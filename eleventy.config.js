@@ -79,6 +79,26 @@ async function ogImageUrl(src, inputDir, outputDir) {
   }
 }
 
+/** Логотип для шапки: SVG остаётся SVG, остальное — WebP до 800 px (в шапке он не шире 352 px). */
+async function logoImage(src, inputDir, outputDir) {
+  if (!src) return null;
+  const input = path.join(inputDir, String(src).replace(/^\/+/, ""));
+  const format = /\.svg$/i.test(input) ? "svg" : "webp";
+  try {
+    const meta = await Image(input, {
+      widths: [800],
+      formats: [format],
+      outputDir: path.join(outputDir, "img"),
+      urlPath: "/img/",
+      sharpWebpOptions: { quality: 90 },
+    });
+    return meta[format][0];
+  } catch (error) {
+    console.warn(`[images] Не удалось обработать логотип ${src}: ${error.message}`);
+    return null;
+  }
+}
+
 const escapeAttr = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 export default function (eleventyConfig) {
@@ -128,6 +148,13 @@ export default function (eleventyConfig) {
     const img = await processImage(src, inputDir(), outputDir());
     if (!img) return "";
     return `<img${cls ? ` class="${escapeAttr(cls)}"` : ""} src="${img.mid}" srcset="${img.srcset}" sizes="${escapeAttr(sizes)}" width="${img.width}" height="${img.height}" alt="${escapeAttr(alt)}" decoding="async">`;
+  });
+
+  // Шапка: логотип из админки, а без него (или если файл не открылся) — имя
+  eleventyConfig.addAsyncShortcode("logo", async (src, name) => {
+    const img = await logoImage(src, inputDir(), outputDir());
+    if (!img) return escapeAttr(name);
+    return `<img src="${img.url}" width="${img.width}" height="${img.height}" alt="${escapeAttr(name)}">`;
   });
 
   // Абсолютный адрес картинки для превью ссылок

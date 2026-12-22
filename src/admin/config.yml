@@ -38,7 +38,7 @@ collections:
   - name: paintings
     label: Картины
     label_singular: картину
-    description: Каждая картина — отдельная запись. Изменения появляются на сайте через 1–2 минуты после сохранения.
+    description: Каждая картина — отдельная запись. Изменения появляются на сайте через 1–2 минуты после сохранения. Порядок на сайте — как в этом списке: кнопка «Изменить порядок».
     folder: src/content/paintings
     extension: md
     format: frontmatter
@@ -46,7 +46,12 @@ collections:
     slug: "{{uuid_shorter}}"
     identifier_field: title
     thumbnail: image
-    sortable_fields: [date, title, price, order]
+    # Порядок перетаскиванием. Админка сама пишет номер в поле order: новая картина
+    # встаёт в конец, после удаления номера пересчитываются. Сайт сортирует по нему же.
+    reorder: true
+    sortable_fields: [date, title, price]
+    view_groups:
+      - { label: Серия, field: series }
     view_filters:
       - { label: В наличии, field: status, pattern: available }
       - { label: Проданы, field: status, pattern: sold }
@@ -112,12 +117,6 @@ collections:
         widget: text
         required: false
         hint: Показывается при открытии картины крупно.
-      - label: Порядок
-        name: order
-        widget: number
-        value_type: int
-        required: false
-        hint: Необязательно. Работы с меньшим числом показываются первыми; без числа — по дате, новые сверху.
       - label: Дата добавления
         name: date
         widget: datetime
@@ -133,13 +132,14 @@ collections:
   - name: series
     label: Серии
     label_singular: серию
-    description: Серии — это кнопки-фильтры над галереей. Серия без картин на сайте не показывается.
+    description: Серии — это кнопки-фильтры над галереей. Серия без картин на сайте не показывается. Порядок кнопок — как в этом списке: кнопка «Изменить порядок».
     folder: src/content/series
     extension: md
     format: frontmatter
     create: true
     slug: "{{uuid_shorter}}"
     identifier_field: title
+    reorder: true
     fields:
       - label: Название
         name: title
@@ -149,12 +149,6 @@ collections:
         widget: text
         required: false
         hint: Показывается над галереей, когда выбрана эта серия.
-      - label: Порядок
-        name: order
-        widget: number
-        value_type: int
-        required: false
-        hint: Порядок кнопок-фильтров, меньше — левее.
 
   # ---------------------------------------------------- Страницы и настройки
   - name: pages
@@ -284,7 +278,12 @@ collections:
           - label: Имя художника
             name: title
             widget: string
-            hint: Показывается в шапке и в названии вкладки браузера.
+            hint: Показывается в шапке (если нет логотипа) и в названии вкладки браузера.
+          - label: Логотип
+            name: logo
+            widget: image
+            required: false
+            hint: "Картинка в шапке вместо имени. Лучше всего PNG или SVG с прозрачным фоном, без пустых полей по краям. Чтобы вернуть имя, удалите картинку."
           - label: Заголовок галереи
             name: tagline
             widget: string

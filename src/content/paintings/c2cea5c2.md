@@ -9,7 +9,7 @@ technique: бумага, акрил
 size: 83 х 70
 year: 2026
 description: ''
-order: 4
+order: 3
 date: 2026-12-21T16:03:00
 draft: false
 ---

@@ -1,6 +1,6 @@
-<header class="site-header">
+<header class="site-header{% if site.logo %} site-header--logo{% endif %}">
   <div class="container site-header__inner">
-    <a class="site-header__logo" href="/">{{ site.title }}</a>
+    <a class="site-header__logo" href="/">{% logo site.logo, site.title %}</a>
     <nav class="site-nav" aria-label="Основное меню">
       <ul>
         <li><a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Работы</a></li>

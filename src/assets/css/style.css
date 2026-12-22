@@ -122,7 +122,24 @@ main.container {
   letter-spacing: 0.01em;
   text-decoration: none;
 }
+/* Логотип вместо имени: на узком экране уменьшается, а меню остаётся целым */
+.site-header--logo .site-header__inner {
+  align-items: center;
+}
+.site-header--logo .site-header__logo {
+  min-width: 0;
+}
+.site-header__logo img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 22rem);
+  max-height: clamp(3rem, 7vw, 4.5rem);
+}
 
+.site-nav {
+  flex: none; /* пункты меню не рвутся на две строки, уступает место имя */
+}
 .site-nav ul {
   display: flex;
   gap: clamp(1rem, 3vw, 2rem);
@@ -147,7 +164,6 @@ main.container {
 /* --- Галерея: вступление и фильтры ---------------------------------------- */
 
 .intro {
-  max-width: 46rem;
   padding-block: clamp(1.5rem, 5vw, 3.5rem) clamp(1.25rem, 3vw, 2rem);
 }
 
@@ -157,9 +173,11 @@ main.container {
   line-height: 1.1;
   font-weight: 500;
   letter-spacing: -0.02em;
+  text-wrap: balance; /* если в одну строку не помещается — строки примерно равные */
 }
 
 .intro__text {
+  max-width: 46rem; /* у заголовка ограничения нет: ему нужна вся ширина */
   margin: 0;
   color: var(--muted);
   font-size: 1.0625rem;

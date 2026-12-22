@@ -9,7 +9,7 @@ technique: Монотипия, бумага · уникальный оттиск
 size: 21 × 30 см
 year: 2026
 description: ''
-order: null
+order: 20
 date: 2026-12-21T15:41:00
 draft: false
 ---

@@ -36,7 +36,7 @@ test("uploads are converted to WebP", () => {
 
 test("paintings collection declares every field the site reads", () => {
   const names = fieldNames(collection("paintings").fields);
-  for (const f of ["title", "image", "photos", "price", "status", "series", "technique", "size", "year", "description", "order", "date", "draft"]) {
+  for (const f of ["title", "image", "photos", "price", "status", "series", "technique", "size", "year", "description", "date", "draft"]) {
     assert.ok(names.includes(f), `field ${f} is missing`);
   }
 });
@@ -56,7 +56,7 @@ test("series relation targets the series collection", () => {
   const series = collection("paintings").fields.find((f) => f.name === "series");
   assert.equal(series.widget, "relation");
   assert.equal(series.collection, "series");
-  assert.deepEqual(fieldNames(collection("series").fields).sort(), ["description", "order", "title"]);
+  assert.deepEqual(fieldNames(collection("series").fields).sort(), ["description", "title"]);
 });
 
 // Каждое значение в JSON-файле должно редактироваться в админке, иначе
@@ -129,4 +129,21 @@ test("the contact form switch says it covers both places", () => {
   for (const text of [form.hint, enabled.label]) {
     assert.ok(text.includes("окне картины") && text.includes("Об авторе"), text);
   }
+});
+
+test("paintings and series are ordered by dragging, saved to the field the site sorts by", () => {
+  for (const name of ["paintings", "series"]) {
+    const c = collection(name);
+    assert.equal(c.reorder, true, `${name}: drag-and-drop order (saved as «order»)`);
+    // Номера ставит сама админка; поле с числом рядом только сбивало бы их
+    assert.ok(!fieldNames(c.fields).includes("order"), `${name}: no manual number field`);
+    assert.ok(!(c.sortable_fields ?? []).includes("order"), `${name}: sorting by an undeclared field`);
+  }
+});
+
+test("site settings have an optional logo next to the name", () => {
+  const site = collection("pages").files.find((f) => f.name === "site");
+  const logo = site.fields.find((f) => f.name === "logo");
+  assert.equal(logo?.widget, "image");
+  assert.equal(logo.required, false);
 });

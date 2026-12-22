@@ -6,10 +6,11 @@
 // не должны их ломать.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import Eleventy from "@11ty/eleventy";
+import sharp from "sharp";
 import { FIXTURES, prepareFixtureSite } from "./helpers/fixture-site.js";
 
 const NBSP = " ";
@@ -302,4 +303,42 @@ test("admin theme reaches the stylesheet", async () => {
 test("a missing theme file falls back to defaults", async () => {
   const css = (await build({ theme: null }))["/assets/css/theme.css"];
   for (const part of ["--bg: #ffffff", "--text: #1b1b1b", '"Onest"']) assert.ok(css.includes(part), part);
+});
+
+// --- Логотип в шапке ---------------------------------------------------------
+
+const headerLogo = (html) => html.match(/<a class="site-header__logo"[^>]*>([\s\S]*?)<\/a>/)[1].trim();
+
+async function putUpload(name, data) {
+  const file = path.join(inputDir, "uploads", "fixture", name);
+  await mkdir(path.dirname(file), { recursive: true });
+  await writeFile(file, data);
+  return `/uploads/fixture/${name}`;
+}
+
+test("the header shows the name when there is no logo", () => {
+  assert.equal(headerLogo(pages["/"]), "Имя Фамилия");
+});
+
+test("a logo replaces the name in the header on every page", async () => {
+  const png = sharp({ create: { width: 1000, height: 250, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } }).webp();
+  const logo = await putUpload("logo.webp", await png.toBuffer());
+  const built = await build({ site: { ...site, logo } });
+  for (const url of ["/", "/about/", "/privacy/"]) {
+    const inner = headerLogo(built[url]);
+    assert.match(inner, /^<img [^>]*src="\/img\/[^"]+\.webp"[^>]*>$/, url);
+    assert.ok(inner.includes('alt="Имя Фамилия"'), "the name stays for screen readers");
+    assert.match(inner, /width="800" height="200"/);
+  }
+  assert.ok(built["/"].includes("<title>Имя Фамилия — "), "the browser tab keeps the name");
+});
+
+test("an SVG logo stays SVG", async () => {
+  const logo = await putUpload("logo.svg", '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="100"><rect width="300" height="100"/></svg>');
+  assert.match(headerLogo((await build({ site: { ...site, logo } }))["/"]), /^<img [^>]*src="\/img\/[^"]+\.svg"/);
+});
+
+test("a broken logo falls back to the name", async () => {
+  const built = await build({ site: { ...site, logo: "/uploads/fixture/net-takogo.webp" } });
+  assert.equal(headerLogo(built["/"]), "Имя Фамилия");
 });
