@@ -3,7 +3,7 @@
 {%- set orderLink = site | orderUrl(work) %}
 <article class="card" id="w-{{ work.id }}" data-id="{{ work.id }}" data-title="{{ work.title }}" data-price="{{ work.price }}" data-status="{{ work.status }}" data-series="{{ work.series }}">
   <a class="card__image" href="{{ img.src }}" aria-label="Открыть «{{ work.title }}» крупно">
-    <img src="{{ img.mid }}" srcset="{{ img.srcset }}" sizes="(min-width: 1280px) 380px, (min-width: 960px) 30vw, (min-width: 600px) 45vw, 92vw" width="{{ img.width }}" height="{{ img.height }}" alt="{{ work.title }}{% if work.meta %}, {{ work.meta }}{% endif %}" loading="{{ 'eager' if eager else 'lazy' }}" decoding="async">
+    <img src="{{ img.mid }}" srcset="{{ img.srcset }}" sizes="(min-width: 1360px) 290px, (min-width: 960px) 21vw, 45vw" width="{{ img.width }}" height="{{ img.height }}" alt="{{ work.title }}{% if work.meta %}, {{ work.meta }}{% endif %}" loading="{{ 'eager' if eager else 'lazy' }}" decoding="async">
   </a>
   <div class="card__body">
     <h2 class="card__title">{{ work.title }}</h2>

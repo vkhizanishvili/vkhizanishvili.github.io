@@ -30,7 +30,7 @@ scripts:
 {%- if works.length %}
 <div class="grid" id="gallery">
   {%- for work in works %}
-  {%- set eager = loop.index <= 3 %}
+  {%- set eager = loop.index <= 4 %}
   {% include "partials/card.njk" %}
   {%- endfor %}
 </div>

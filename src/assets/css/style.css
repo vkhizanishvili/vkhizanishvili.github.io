@@ -223,18 +223,13 @@ main.container {
    с 1fr раздувалась далеко за экран. */
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(2rem, 4vw, 3.5rem) var(--gap);
+  grid-template-columns: repeat(2, minmax(0, 1fr)); /* телефон: по две картины в ряд */
+  gap: clamp(1.75rem, 4vw, 3.5rem) clamp(0.875rem, 3vw, 2.5rem);
   margin-top: clamp(1.25rem, 3vw, 2rem);
-}
-@media (min-width: 600px) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 @media (min-width: 960px) {
   .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -245,23 +240,23 @@ main.container {
   animation: fade-in 0.35s ease both;
 }
 
+/* Рамка всегда 4:5, картинка вписана в неё абсолютно и не влияет на её размер:
+   иначе вытянутые картины растягивают рамку и подписи в ряду стоят вразнобой. */
 .card__image {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
+  position: relative;
   min-width: 0;
   aspect-ratio: 4 / 5;
-  padding: 9%;
   background: var(--frame);
   border-radius: var(--radius);
   cursor: zoom-in;
 }
 
 .card__image img {
-  min-width: 0; /* картинка уступает ширине карточки (flex-элемент по умолчанию не уступает) */
-  min-height: 0;
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  inset: 7.2% 9%; /* поля одинаковые: 9% ширины = 7.2% высоты при 4:5 */
+  width: 82%;
+  height: 85.6%;
   object-fit: contain;
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.14));
   transition: transform 0.35s ease;
@@ -279,6 +274,7 @@ main.container {
   font-size: 1.0625rem;
   font-weight: 500;
   line-height: 1.3;
+  overflow-wrap: break-word; /* длинное слово не вылезает из узкой колонки */
 }
 
 .card__meta {

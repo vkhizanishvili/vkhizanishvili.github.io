@@ -111,6 +111,14 @@ test("images are responsive webp served from /img/", () => {
   assert.match(c, /<template class="card__details">[\s\S]*Утро у реки — фото 3/, "extra photos in details");
 });
 
+test("the gallery has two paintings per row on phones and four on desktops", async () => {
+  const css = await readFile("src/assets/css/style.css", "utf8");
+  const columns = [...css.matchAll(/(@media \(min-width: (\d+)px\) \{\s*)?\.grid \{[^}]*?grid-template-columns: repeat\((\d+), minmax\(0, 1fr\)\)/g)];
+  assert.deepEqual(columns.map((m) => [m[2] ?? "phone", m[3]]), [["phone", "2"], ["960", "4"]]);
+  // Браузер выбирает файл по sizes: он должен совпадать с шириной колонки, иначе качается лишнее
+  assert.match(card(pages["/"], "utro-u-reki"), /sizes="\(min-width: 1360px\) 290px, \(min-width: 960px\) 21vw, 45vw"/);
+});
+
 test("thumbnails show only when a painting has more than one photo", () => {
   const html = pages["/"];
   // «Утро у реки» — три фото, «Белый шум» — одно
